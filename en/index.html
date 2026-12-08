@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CÓDICE — Digitization Guide</title>
+<link rel="alternate" hreflang="es" href="../">
+<meta name="description" content="Digitization guide for film and magnetic video: resolution, bit depth, preservation formats and capture chain according to FIAF, FADGI, IASA and Library of Congress.">
+<style>.nav-codice{font-family:inherit;font-size:13px;margin:0 0 20px;display:flex;justify-content:space-between;gap:16px}.nav-codice a{color:#8B5E3C;text-decoration:none;font-weight:600}.nav-codice a:hover{text-decoration:underline}</style>
+
+<style>
+:root{--text:#1a1a2e;--muted:#6b7280;--bg:#F8F7F4;--card:#fff;--border:#E5E3DF;--accent:#8B5E3C;--film:#8B5E3C;--video:#1E40AF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Iowan Old Style',Palatino,'Palatino Linotype','Book Antiqua','Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.6}
+.w{max-width:960px;margin:0 auto;padding:32px 24px}
+.hdr{margin-bottom:32px;border-bottom:2px solid var(--text);padding-bottom:20px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+h1{font-size:26px;font-weight:700;line-height:1.2}
+.hdr p{margin:6px 0 0;font-size:13px;color:var(--muted);max-width:700px}
+.filters{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.fbtn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:600;font-size:13px;cursor:pointer;font-family:inherit}
+.fbtn.act{background:var(--text);color:#fff}
+.search{margin-left:auto;padding:6px 14px;border-radius:20px;border:1px solid var(--border);font-size:13px;width:180px;font-family:inherit;background:var(--card)}
+h2.sec{font-size:18px;font-weight:700;margin:24px 0 12px}
+.fc{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:12px;overflow:hidden;border-left:4px solid var(--film)}
+.fc.vid{border-left-color:var(--video)}
+.fc-btn{width:100%;padding:14px 20px;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit;text-align:left}
+.fc-name{font-weight:700;font-size:15px;color:var(--text)}
+.fc-tag{margin-left:10px;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600}
+.fc-tag.film{background:#FEF3C7;color:#92400E}
+.fc-tag.vid{background:#DBEAFE;color:var(--video)}
+.fc-right{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+.fc-body{padding:0 20px 20px;font-size:13px;line-height:1.7}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.ib{padding:10px 14px;border-radius:6px;background:#F9FAFB;border:1px solid #E5E7EB}
+.ib.acc{background:#F5F3FF;border-color:#DDD6FE}
+.ib-label{font-size:11px;color:var(--muted);margin-bottom:2px}
+.ib-val{font-size:16px;font-weight:700}
+.ib-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.sec-box{margin-bottom:10px;padding:8px 12px;border-radius:6px;background:#F9FAFB;border:1px solid #E5E7EB}
+.sec-box.warn{background:#FFFBEB;border-color:#FDE68A}
+.sec-box .stitle{font-weight:600;font-size:12px;margin-bottom:2px;color:#374151}
+.sec-box.warn .stitle{color:#92400E}
+.sec-box .scont{font-size:13px;white-space:pre-wrap}
+.sec-box .ssub{font-size:11px;color:var(--muted);margin-top:4px}
+.srcs{margin-top:8px;font-size:11px;color:var(--muted)}
+.col{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:16px;overflow:hidden}
+.colb{width:100%;padding:16px 24px;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit;font-weight:700;font-size:15px;color:var(--text)}
+.cold{padding:0 24px 20px}
+.ref-item{padding:10px 0;border-bottom:1px solid #E5E7EB}
+.ref-item .rn{font-weight:600;font-size:14px}
+.ref-item a{margin-left:8px;font-size:11px;color:#6366F1}
+.ref-item .rd{font-size:13px;color:#374151;margin-top:2px}
+.ref-item .ru{font-size:11px;color:var(--muted);margin-top:2px}
+.edu{font-size:13px;line-height:1.8}
+.edu p{margin-bottom:10px}
+.edu-box{margin:16px 0;padding:16px;border-radius:8px}
+.edu-box h4{margin:0 0 8px;font-size:14px;font-weight:700}
+.gen-card{padding:10px 14px;border-radius:6px;margin-bottom:6px;font-size:12px;line-height:1.6}
+.nyq-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.nyq-table th{padding:6px 8px;text-align:left;font-size:11px;color:var(--muted);font-weight:600;border-bottom:2px solid #DDD6FE}
+.nyq-table td{padding:6px 8px;border-bottom:1px solid #E5E7EB}
+.mtf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.mtf-card{padding:10px;border-radius:6px;font-size:12px}
+.ft{margin-top:32px;padding-top:16px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.6;text-align:center}
+@media(max-width:700px){.grid3,.grid2{grid-template-columns:1fr}.filters{flex-direction:column;align-items:stretch}.search{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav class="nav-codice"><a href="/en/">← All projects</a><a href="../" lang="es" hreflang="es">Español</a></nav>
+
+<div class="hdr">
+  <div class="tag">CÓDICE Framework · Course tool</div>
+  <h1>Digitization Guide</h1>
+  <p>Technical specifications for digitizing film and magnetic video materials. Resolution, bit depth, preservation formats, physical preparation and capture chain for each format, referenced to FIAF, FADGI, IASA and Library of Congress standards.</p>
+</div>
+
+<div class="filters">
+  <button class="fbtn act" onclick="setFilter('all',this)">All</button>
+  <button class="fbtn" onclick="setFilter('film',this)">Film</button>
+  <button class="fbtn" onclick="setFilter('video',this)">Magnetic video</button>
+  <input class="search" placeholder="Search format..." oninput="setSearch(this.value)">
+</div>
+
+<div id="formatList"></div>
+
+<!-- Educational: lp/mm -->
+<div class="col"><button class="colb" onclick="tgl(this)">What are lp/mm and why do they determine scanning resolution? <span>▾</span></button>
+<div class="cold" style="display:none">
+<div class="edu">
+<p>When we say a 35mm negative "resolves 80 lp/mm", we are describing how much real detail the emulsion can record. Understanding this concept is the key to answering: <strong>"what resolution should I scan at?"</strong></p>
+
+<div class="edu-box" style="background:#F9FAFB;border:1px solid #E5E7EB">
+<h4>Line pairs per millimeter (lp/mm)</h4>
+<p style="margin:0 0 8px">A "line pair" = one light line + one dark line. If an emulsion resolves 80 lp/mm, it can distinguish 80 alternating pairs within one millimeter. Higher number = finer detail.</p>
+<p style="margin:0">It is measured by photographing a test target (USAF 1951 resolution chart) and finding the finest pattern in which the lines can still be told apart.</p>
+</div>
+
+<div class="edu-box" style="background:#F9FAFB;border:1px solid #E5E7EB">
+<h4>What determines a film's lp/mm?</h4>
+<p style="margin:0 0 6px"><strong>The emulsion</strong> — fine-grain film (Kodachrome 25, EASTMAN Fine Grain): 100+ lp/mm. Fast film (Ektachrome 160, newsreel): 30-50 lp/mm.</p>
+<p style="margin:0 0 6px"><strong>The lens</strong> — consumer Super 8: 30-40 lp/mm. Zeiss/Cooke cine lenses: 80+ lp/mm at the center.</p>
+<p style="margin:0 0 6px"><strong>The generation</strong> — every photochemical duplicate loses resolution. See "generational chain" below.</p>
+<p style="margin:0"><strong>The state of conservation</strong> — shrinkage, warping and degradation reduce effective resolution.</p>
+</div>
+
+<!-- Generational chain -->
+<div class="edu-box" style="background:#EFF6FF;border:1px solid #BFDBFE">
+<h4>The generational chain: from camera to theater</h4>
+<p style="margin:0 0 10px">Each copying generation loses resolution, contrast and fidelity. Knowing where your element sits in the chain is essential for choosing the scanning resolution.</p>
+<div class="gen-card" style="background:#F0FDF4;border:1px solid #BBF7D0"><strong style="color:#166534">OCN — Original Camera Negative</strong><br>The negative that was inside the camera during the shoot. First generation: the maximum information the optical system could record. The image is negative (tones and colors inverted). It is the most valuable element — if it is lost, that information cannot be recovered. In preservation, if it exists and is in good condition, it is always the first choice for scanning.</div>
+<div class="gen-card" style="background:#EFF6FF;border:1px solid #BFDBFE"><strong style="color:#1D4ED8">IP — Interpositive / Master Positive</strong><br>First positive copy of the OCN, made in the lab with the utmost care. Used to make duplicates without putting the OCN at risk. Loses ~10-15% of resolution. Also called "fine grain master positive". If the OCN does not exist, the IP is the best source.</div>
+<div class="gen-card" style="background:#F5F3FF;border:1px solid #DDD6FE"><strong style="color:#7C3AED">IN — Internegative / Dupe Negative</strong><br>Negative copy of the interpositive. Used to strike distribution prints. Second generation: ~20-25% less resolution than the OCN. Many archives keep internegatives as backups.</div>
+<div class="gen-card" style="background:#FFFBEB;border:1px solid #FDE68A"><strong style="color:#92400E">Release Print — Projection copy</strong><br>Positive copy for theatrical projection. Third generation: ~40-50% of the OCN. It also carries mechanical wear (scratches, dirt, reel-change cues, burns). It is the most common element in archives — many films survive only as prints.</div>
+<p style="margin:12px 0 0;font-size:12px"><strong>Why does it matter?</strong> A 35mm OCN resolves 80-100 lp/mm, but its print may resolve only 40-50 lp/mm. Scanning that print at 8K captures more grain and scratches, not more detail.</p>
+<p style="margin:8px 0 0;font-size:12px"><strong>Special case — reversal film (Super 8, 16mm reversal):</strong> Produces a projectable positive directly. There are no intermediate generations: a unique, irreplaceable original.</p>
+</div>
+
+<!-- MTF -->
+<div class="edu-box" style="background:#F9FAFB;border:1px solid #E5E7EB">
+<h4>MTF: the curve that explains everything</h4>
+<p style="margin:0 0 8px">The <strong>MTF (Modulation Transfer Function)</strong> shows how much contrast the image retains at each spatial frequency (lp/mm). Thick lines = high contrast. Finer lines = contrast drops progressively until they merge into uniform gray.</p>
+<div class="mtf-grid">
+<div class="mtf-card" style="background:#F0FDF4;border:1px solid #BBF7D0"><strong>MTF 50%</strong><br>Contrast drops by half. The usual measure of "useful resolution".</div>
+<div class="mtf-card" style="background:#FFFBEB;border:1px solid #FDE68A"><strong>MTF 10%</strong><br>Detail is visible but with very little contrast. Technical limit.</div>
+<div class="mtf-card" style="background:#FEF2F2;border:1px solid #FECACA"><strong>MTF 0%</strong><br>Detail is lost. Beyond this there is only grain (analog noise).</div>
+</div>
+<p style="margin:8px 0 0;font-size:12px;color:var(--muted)">When FIAF says "4K does not capture all the information in a 35mm OCN", it refers to information between MTF 10% and 0% that requires 6K-8K. It exists, but with so little contrast that its practical value is debatable — except for very high-end restorations.</p>
+</div>
+
+<!-- Nyquist -->
+<div class="edu-box" style="background:#F5F3FF;border:1px solid #DDD6FE">
+<h4>From lp/mm to pixels: the Nyquist formula</h4>
+<p style="margin:0 0 8px">To convert lp/mm to pixels, you need at least <strong>2 pixels per line pair</strong> (one light, one dark).</p>
+<div style="margin:8px 0;padding:12px;border-radius:6px;background:#fff;border:1px solid #DDD6FE;font-family:monospace;font-size:13px;text-align:center">Pixels needed = lp/mm × 2 × frame width in mm</div>
+<table class="nyq-table">
+<tr><th>Format</th><th>Width</th><th>Typical lp/mm</th><th>Nyquist</th><th>Equivalent to</th><th>Recommendation</th></tr>
+<tr><td style="font-weight:600">Super 8</td><td>5.79 mm</td><td>35</td><td>405 px</td><td>~SD-HD</td><td style="font-weight:600">2K (more than enough)</td></tr>
+<tr><td style="font-weight:600">16mm color neg</td><td>10.26 mm</td><td>55</td><td>1129 px</td><td>~HD</td><td style="font-weight:600">4K (comfortable)</td></tr>
+<tr><td style="font-weight:600">16mm fine B&amp;W neg</td><td>10.26 mm</td><td>90</td><td>1847 px</td><td>~2K</td><td style="font-weight:600">4K (more than enough)</td></tr>
+<tr><td style="font-weight:600">35mm print</td><td>22 mm</td><td>45</td><td>1980 px</td><td>~2K</td><td style="font-weight:600">4K (more than enough)</td></tr>
+<tr><td style="font-weight:600">35mm color OCN</td><td>22 mm</td><td>65</td><td>2860 px</td><td>~3K</td><td style="font-weight:600">4K (tight)</td></tr>
+<tr><td style="font-weight:600">35mm fine B&amp;W OCN</td><td>22 mm</td><td>100</td><td>4400 px</td><td>~4.5K</td><td style="font-weight:600">6K-8K</td></tr>
+<tr><td style="font-weight:600">65mm OCN</td><td>52.6 mm</td><td>65</td><td>6838 px</td><td>~7K</td><td style="font-weight:600">8K (tight)</td></tr>
+<tr><td style="font-weight:600">IMAX OCN</td><td>70.4 mm</td><td>65</td><td>9152 px</td><td>~9K</td><td style="font-weight:600">12K+</td></tr>
+</table>
+<p style="margin:4px 0 0;font-size:11px;color:var(--muted)">This table shows why recommendations vary: they come from the physics of the medium, they are not arbitrary.</p>
+</div>
+
+<!-- Why not max res -->
+<div class="edu-box" style="background:#FFFBEB;border:1px solid #FDE68A">
+<h4 style="color:#92400E">Why not always scan at maximum resolution?</h4>
+<p style="margin:0 0 6px"><strong>Storage:</strong> One 4K 16-bit DPX frame ≈ 50 MB. At 8K ≈ 200 MB. A 90-minute feature in 4K ≈ 6 TB. In 8K: ≈ 26 TB.</p>
+<p style="margin:0 0 6px"><strong>Time:</strong> Higher resolution = slower scanning.</p>
+<p style="margin:0 0 6px"><strong>Diminishing returns:</strong> Beyond the optical resolution, you are scanning grain, not detail. Like recording a cassette at 96kHz: more tape hiss, not more music.</p>
+<p style="margin:0"><strong>Strategic decision:</strong> Is the investment worth it for the residual 15% between MTF 10% and 0%? For the OCN of a masterpiece, yes. For a print with other surviving copies, probably not.</p>
+</div>
+
+<!-- Practical rule -->
+<div class="edu-box" style="background:#F0FDF4;border:1px solid #BBF7D0">
+<h4 style="color:#166534">Rule of thumb for class</h4>
+<p style="margin:0 0 8px">Before setting the resolution, ask:</p>
+<p style="margin:0 0 4px"><strong>1.</strong> Which format? (frame size)</p>
+<p style="margin:0 0 4px"><strong>2.</strong> Which generation? (OCN > IP > IN > print)</p>
+<p style="margin:0 0 4px"><strong>3.</strong> Which emulsion? (fine B&amp;W > color neg > consumer reversal)</p>
+<p style="margin:0 0 4px"><strong>4.</strong> What condition? (deterioration loses resolution)</p>
+<p style="margin:0"><strong>5.</strong> What is the material's value, and the budget?</p>
+</div>
+</div>
+</div></div>
+
+<!-- Preservation Formats -->
+<div class="col"><button class="colb" onclick="tgl(this)">Digital preservation formats <span>▾</span></button>
+<div class="cold" style="display:none" id="presFmts"></div></div>
+
+<!-- Principles -->
+<div class="col"><button class="colb" onclick="tgl(this)">Key principles of digitization for preservation <span>▾</span></button>
+<div class="cold" style="display:none">
+<div class="edu">
+<p style="font-weight:600;color:#991B1B;margin-bottom:8px">Digitization does NOT replace conservation of the original. FIAF: "keep the film."</p>
+<p><strong>1. Capture all the information in the carrier.</strong> Enough resolution to resolve the grain or capture the full signal. Resolution beyond what the carrier holds adds no information — only file size.</p>
+<p><strong>2. Do not process at capture.</strong> The preservation scan must be "flat" — no color correction, no sharpening, no noise reduction, no cropping.</p>
+<p><strong>3. Overscan.</strong> Film: capture beyond the projection frame. Include perforations, edges and optical soundtracks. Video: the full signal.</p>
+<p><strong>4. Preserve the native signal.</strong> Do not upscale. Do not change the frame rate. Do not alter the aspect ratio. Do not desqueeze anamorphic material.</p>
+<p><strong>5. Open, lossless formats.</strong> FFV1/MKV (video), DPX (film), PCM/BWF (audio). Library of Congress: FFV1/MKV = "Preferred Format" (2023).</p>
+<p><strong>6. Color space: capture ≠ working.</strong> Scan in the sensor's native space (RGB log or linear). Transforms (ACES) belong to restoration/grading, not to capture.</p>
+<div style="margin:12px 0;padding:14px;border-radius:6px;background:#F5F3FF;border:1px solid #DDD6FE;font-size:12px;line-height:1.7">
+<strong>What is an IDT?</strong> IDT = Input Device Transform. In ACES, it is the transform that converts the scanner sensor's RGB values to the ACES 2065-1 space. Each scanner model has its own IDT (from the manufacturer or calculated with a calibration target). <strong>It is applied when entering post-production, not during the raw scan.</strong> Flow: Sensor → raw (preservation) → IDT → ACES → ACEScct (grading) → ODT → deliverable (DCP, Rec.709, HDR…).
+</div>
+<p><strong>7. Fixity.</strong> Checksums (SHA-256 or MD5) at the time of capture. Verify at every migration. FFV1 v3 includes a CRC32 per slice.</p>
+</div>
+</div></div>
+
+<!-- Sources -->
+<div class="col"><button class="colb" onclick="tgl(this)">Standards and references <span>▾</span></button>
+<div class="cold" style="display:none" id="normSrcs"></div></div>
+
+<div class="ft">CÓDICE Framework · Conservation · Origin · Documentation · Intervention · Copy · Exhibition<br>Course on Restoration and Preservation of Audiovisual Heritage — © 2026 Juani Bousquet<br>License <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free for non-commercial use. For commercial or company use, <a href="https://github.com/juanibuqt/CODICE-DigiGuide/issues">open an issue on GitHub</a>.</div>
+</div>
+<script>
+// ============================================================
+// FORMAT DATA
+// ============================================================
+const F=[
+// FILM FORMATS
+{n:"8mm Standard",cat:"film",g:"8mm",rp:"2K",ra:"HD (1080p)",pp:"1920×1440",bd:"10/16-bit",fps:"16 fps (silent) or 18 fps (sound)",scan:"Sprocketless",scanW:"Perforations are often damaged. Pin transport can cause tears.",prep:"Inspect splices (many are homemade). Dust cleaning. Shrinkage >1% requires sprocketless.",capCS:"Native sensor RGB (log or linear)",workCS:"ACES optional (overkill for consumer material)",pres:"DPX 10/16-bit or FFV1/MKV via RAWcooked",acc:"ProRes 422 HQ or H.264/H.265",audio:"Magnetic (stripe) on some Super 8 / Single-8",rl:"~30-40 lp/mm (fine neg); ~20-25 lp/mm (consumer reversal). Grain dominates.",cov:"~100% — 2K exceeds the optical resolution. Grain dominates before the Nyquist limit at 2K.",notes:"Smallest format. 2K captures all useful optical information. 4K only helps with very fine-grain negatives.",src:"FIAF Digital Statement Part II, FADGI"},
+{n:"Super 8",cat:"film",g:"Super 8",rp:"2K",ra:"HD (1080p)",pp:"2048×1420",bd:"10/16-bit",fps:"18 fps (standard) or 24 fps",scan:"Sprocketless",scanW:"Frame ~50% larger than 8mm. Shrinkage is common.",prep:"Check splices. Sound Super 8: capture audio separately. Kodachrome: specific color profile (dedicated IDT).",capCS:"Native sensor RGB (log or linear)",workCS:"ACES recommended for Kodachrome (specific IDT available). For consumer stock: Rec.709 is enough.",pres:"DPX 10/16-bit or FFV1/MKV",acc:"ProRes 422 HQ or H.264",audio:"Magnetic (stripe) or none",rl:"~35-50 lp/mm. Kodachrome 40: excellent resolution.",cov:"~95-100% — 2K captures practically everything. Fine-grain Kodachrome: 4K captures an extra ~10-15%.",notes:"4K is justifiable for Kodachrome. Most home movies do not benefit from more than 2K.",src:"FIAF Digital Statement Part II"},
+{n:"9.5mm (Pathé Baby)",cat:"film",g:"9.5mm",rp:"2K",ra:"HD (1080p)",pp:"2048×1560",bd:"10/16-bit",fps:"16 fps (silent)",scan:"Sprocketless (single central perforation)",scanW:"Single central perforation between frames. Requires a compatible scanner.",prep:"1922 format. Often nitrate or early acetate. Base inspection is mandatory.",capCS:"Native sensor RGB (log)",workCS:"Not needed. Mostly B&W material.",pres:"DPX 10/16-bit or FFV1/MKV",acc:"ProRes 422 HQ or H.264",audio:"Silent (some with optical sound)",rl:"~30-40 lp/mm.",cov:"~100% — 2K is more than enough.",notes:"Historic French format. Few scanners support it; Lasergraphics ScanStation/Director do. Pre-1950 material is probably nitrate.",src:"FIAF Digital Statement Part II"},
+{n:"16mm Standard",cat:"film",g:"16mm",rp:"4K",ra:"2K / HD",pp:"4096×2992",bd:"10/16-bit",fps:"24 fps (cinema/TV). Silent: 16-18 fps. PAL: 25 fps.",scan:"Sprocketless recommended; sprocket drive acceptable if in good condition",scanW:"Archival material may be shrunk. Pins can damage fragile perforations.",prep:"Full inspection: base, splices, perforations. Splice repair. Ultrasonic cleaning. Check the soundtrack (optical/magnetic).",capCS:"Native sensor RGB — log for negatives, linear for positives/reversal",workCS:"ACES recommended for professional restoration (scanner manufacturer's IDT). For access: Rec.709.",pres:"DPX 10/16-bit → RAWcooked FFV1/MKV",acc:"ProRes 422 HQ, H.264/H.265",audio:"Optical (variable area/density), magnetic (stripe/fullcoat), combined",rl:"~80-100 lp/mm (fine B&W neg); ~50-60 (color neg); ~40-50 (print).",cov:"~95-100% for prints/dupes. ~90% for fine B&W OCN. 4K is generous for 16mm.",notes:"Key format for documentary, educational and TV work. FIAF: 4K for preserving negatives; 2K acceptable for prints. FADGI: overscan to include the soundtrack.",src:"FIAF Digital Statement Part II, FADGI (2016), NARA"},
+{n:"Super 16",cat:"film",g:"Super 16",rp:"4K",ra:"2K / HD",pp:"4096×2424",bd:"10/16-bit",fps:"24 fps (cinema), 25 fps (PAL TV)",scan:"Sprocketless recommended",scanW:"Single-perf: the frame extends to the edge. Requires a wide gate.",prep:"Check for a Super 16 gate. Single-perf: the unperforated side is part of the image. Do not crop.",capCS:"Native sensor RGB (log for negative)",workCS:"ACES recommended for production/restoration. Manufacturer's IDT.",pres:"DPX 10/16-bit or FFV1/MKV",acc:"ProRes 422 HQ or H.264",audio:"No soundtrack on the film (separate audio)",rl:"~60-80 lp/mm. Frame 40% larger than 16mm. Resolution comparable to 35mm.",cov:"~95-100% — 4K captures all useful information.",notes:"Used in independent film and TV. The large frame justifies 4K. Used for blow-ups to 35mm.",src:"FIAF Digital Statement Part II"},
+{n:"35mm Standard",cat:"film",g:"35mm",rp:"4K (prints/dupes) · 6K-8K (fine OCN)",ra:"2K",pp:"4096×2976 (4K) · 6144×4464 (6K)",bd:"10/16-bit",fps:"24 fps (cinema). Silent: 16-22 fps (variable). PAL: 25 fps.",scan:"Sprocket drive or sprocketless depending on condition",scanW:"Standard format. Sprocketless for deteriorated material.",prep:"Base inspection (nitrate before 1952!). Ultrasonic cleaning. Splice repair. Check the aspect ratio (Academy, Widescreen). FADGI: overscan including the soundtrack.",capCS:"Native sensor RGB — Cineon log 10-bit (standard) or log 16-bit",workCS:"ACES recommended (IDT → ACES 2065-1 → ACEScct → ODT). Cineon/DPX log is a widespread alternative.",pres:"DPX 10-bit (SMPTE 268M) or DPX 16-bit → RAWcooked FFV1/MKV",acc:"ProRes 4444, ProRes 422 HQ, DCP",audio:"Optical (mono/stereo variable area), magnetic (4/6 tracks), Dolby (SR/Digital)",rl:"~80-100 lp/mm (fine B&W neg); ~50-80 (color neg); ~40-50 (print). FIAF: 4K does not capture all the information in an OCN.",cov:"4K: ~80-85% of a fine OCN (MTF drops but residual information remains). ~100% for prints/dupes. 6K: ~95%. 8K: ~98-100%. Warner Bros. scans OCNs at 8K (2025).",notes:"The most debated case. 4K = the practical standard. For high-quality OCNs: 6K-8K. For prints: 4K captures everything. The decision depends on budget and the material's value.",src:"FIAF Digital Statement Part II, FADGI (2016), SMPTE ST 268M, Academy ACES"},
+{n:"35mm Anamorphic",cat:"film",g:"35mm",rp:"4K anamorphic or 6K",ra:"2K anamorphic",pp:"4096×3464 (raw) → 4096×1716 (desqueezed)",bd:"10/16-bit",fps:"24 fps. CinemaScope, Panavision, Ultra Panavision.",scan:"Sprocket or sprocketless. Anamorphic gate.",scanW:"Image is squeezed 2× horizontally. Requires the full frame without desqueezing.",prep:"Do NOT desqueeze during the scan — capture raw squeezed. Desqueeze in post. Check the system's ratio (2×, 1.33×).",capCS:"Native sensor RGB (Cineon log)",workCS:"ACES recommended. Desqueezing is part of the ODT, not the IDT.",pres:"DPX 10/16-bit without desqueeze. Metadata must record the anamorphic factor.",acc:"ProRes 4444 (desqueezed), DCP 2.39:1",audio:"Optical, Dolby",rl:"4K squeezed = ~8K horizontal desqueezed.",cov:"4K squeezed: ~85-90% of an anamorphic OCN. 6K squeezed: ~95%+.",notes:"ALWAYS scan squeezed. Keep both: raw squeezed (preservation) and desqueezed (access).",src:"FIAF, FADGI, Academy ACES"},
+{n:"65mm / 70mm (5-perf)",cat:"film",g:"65/70mm",rp:"8K",ra:"4K",pp:"8192×3584",bd:"10/16-bit",fps:"24 fps. Original Todd-AO: 30 fps.",scan:"Sprocketless (specialized scanners)",scanW:"Only Lasergraphics ScanStation 65, Director 13K. Material is often unique.",prep:"Extremely high value. Gloves. Meticulous inspection. 70mm prints with magnetic tracks: handle with care. Check 5-perf vs 8-perf vs 15-perf.",capCS:"Native sensor RGB — log 16-bit",workCS:"ACES recommended (justified by the material's value and multiple deliverables).",pres:"DPX 16-bit → RAWcooked FFV1/MKV",acc:"ProRes 4444 (4K), DCP 4K",audio:"6-track magnetic (70mm prints), optical (65mm negs)",rl:"Frame ~4× larger than 35mm. 8K minimum. Director: up to 13.5K.",cov:"8K: ~85-90% of a 65mm OCN. 13K (Director): ~98-100%.",notes:"Highest film resolution (excluding IMAX). Extremely rare. Every piece is potentially unique. 8K = industry standard (Warner Bros., BFI).",src:"FIAF, Lasergraphics Director 13K, Warner Bros. NAB 2025"},
+{n:"IMAX (15-perf 70mm)",cat:"film",g:"IMAX 70mm",rp:"12K+",ra:"8K / 4K",pp:"12288×9216",bd:"10/16-bit",fps:"24 fps",scan:"Specialized IMAX scanners (Lasergraphics Director 13K)",scanW:"Horizontal 15-perforation frame. Only a few scanners in the world.",prep:"Extremely rare and valuable material. Specialized handling. Very heavy reels.",capCS:"Native sensor RGB — log 16-bit",workCS:"ACES essential. Full pipeline: IDT → ACES 2065-1 → ACEScct → ODT.",pres:"DPX 16-bit → RAWcooked FFV1/MKV",acc:"DCP 4K, ProRes 4444 8K",audio:"6-track magnetic or DTS/SDDS",rl:"Frame ~10× larger than 35mm. Theoretical resolution >12K.",cov:"8K (current standard): ~70% of the theoretical content. 13K (Director): ~85-90%. One of the few formats where the carrier exceeds capture technology.",notes:"Highest resolution in film history. Specialized infrastructure. IMAX Corp. + Lasergraphics Director 13K for 8K production scans.",src:"IMAX/Lasergraphics (2025), FIAF"},
+// VIDEO FORMATS
+{n:"VHS / VHS-C",cat:"video",tp:"Analog composite",res:"240-250 luma lines",nres:"720×480 (NTSC) / 720×576 (PAL)",cres:"SD (720×486 / 720×576)",cbd:"10-bit",cch:"YUV 4:2:2",codec:"FFV1 v3 (lossless) or v210",cont:"MKV or MOV",iface:"Composite → TBC → ADC → SDI → Capture",tbc:"Yes — mandatory. The VHS signal has jitter and dropouts.",prep:"Clean the heads. Sticky-shed: bake at 50°C for 8-12h. Check tracking. Adjust the TBC.",player:"JVC SR-V10U, Panasonic AG-1980",audioc:"PCM 48kHz / 24-bit (linear and HiFi if both exist)",notes:"Most common consumer format. ~240 lines. There is no point capturing above SD. The TBC is critical.",src:"IASA-TC 06 (2019), FADGI, LoC RFS"},
+{n:"S-VHS",cat:"video",tp:"Enhanced analog composite",res:"400 luma lines",nres:"720×480 / 720×576",cres:"SD",cbd:"10-bit",cch:"YUV 4:2:2",codec:"FFV1 v3 or v210",cont:"MKV or MOV",iface:"S-Video → TBC → ADC → SDI → Capture",tbc:"Yes — mandatory.",prep:"Use the S-Video output (separate Y/C), not composite.",player:"JVC HR-S9911U or professional S-VHS",audioc:"PCM 48kHz / 24-bit",notes:"Better luma than VHS but the same chroma. S-Video for maximum quality.",src:"IASA-TC 06"},
+{n:"U-Matic (3/4\")",cat:"video",tp:"Analog composite",res:"250-280 lines (SP: 330)",nres:"720×480 / 720×576",cres:"SD",cbd:"10-bit",cch:"YUV 4:2:2",codec:"FFV1 v3 or v210",cont:"MKV or MOV",iface:"Composite or Y/C → TBC → ADC → SDI → Capture",tbc:"Yes — mandatory. U-Matic timing is very unstable.",prep:"Prone to sticky-shed. Bake if needed. Clean heads frequently. Equipment is scarce.",player:"Sony BVU-950 (SP), Sony VO-9800/9850",audioc:"PCM 48kHz / 24-bit (2 channels + TC)",notes:"First professional cassette (1971). Extremely important TV material. Player obsolescence = high digitization priority.",src:"IASA-TC 06, FADGI"},
+{n:"Betacam / Betacam SP",cat:"video",tp:"Analog component",res:"300 (Beta) / 340 (SP) lines",nres:"720×480 / 720×576",cres:"SD",cbd:"10-bit",cch:"YUV 4:2:2",codec:"FFV1 v3 or v210",cont:"MKV or MOV",iface:"Component (Y/R-Y/B-Y) → TBC → ADC → SDI → Capture",tbc:"Yes — professional TBC built into most decks.",prep:"Broadcast format of the 80s-90s. Check Beta vs Beta SP (cassette color). Use the component output.",player:"Sony UVW-1800, Sony PVW-2800, Sony J30SDI",audioc:"PCM 48kHz / 24-bit (AFM + linear)",notes:"Analog broadcast standard. Component signal = better color separation. Beta SP was TV's workhorse until the late 90s.",src:"IASA-TC 06, FADGI"},
+{n:"Digital Betacam",cat:"video",tp:"Digital component (DCT)",res:"720×486 / 720×576",nres:"720×486 / 720×576",cres:"Native SD (do not rescale)",cbd:"10-bit",cch:"YUV 4:2:2",codec:"FFV1 v3 (reduces ~65%)",cont:"MKV",iface:"Direct SDI → Digital capture (no ADC)",tbc:"No — digital signal. Only check SDI integrity.",prep:"Direct transfer via SDI. Check for dropouts. Clean heads. The deck decodes DCT and outputs uncompressed SDI.",player:"Sony J30SDI, Sony DVW-A500, Sony MSW-M2100",audioc:"PCM 48kHz / 24-bit (4 digital channels)",notes:"SD gold standard. FFV1 reduces ~65% losslessly. Do not upscale. LoC (2023): FFV1/MKV = Preferred Format.",src:"IASA-TC 06, FADGI, LoC RFS (2023)"},
+{n:"DVCAM / MiniDV",cat:"video",tp:"Digital DV (DCT)",res:"720×480 / 720×576",nres:"720×480 / 720×576",cres:"Native SD",cbd:"8-bit native (10-bit via SDI)",cch:"YUV 4:1:1 (NTSC) / 4:2:0 (PAL)",codec:"FFV1 v3 or native DV transfer (.dv/.avi)",cont:"MKV (FFV1) or AVI/MOV (native DV)",iface:"FireWire (IEEE 1394) → native DV, or SDI if the deck supports it",tbc:"No — digital signal.",prep:"FireWire preserves the original DV bitstream (ideal). Do not recompress: keep the original DV or transcode to lossless FFV1.",player:"Sony DSR-11, Sony HVR-M25U, Panasonic AG-DV2500",audioc:"PCM 48kHz / 16-bit (native) or 32kHz / 12-bit (LP)",notes:"DV25: 25 Mbit/s. DVCAM: same compression, more robust transport. FireWire = preferred option. Transcode to FFV1 for preservation.",src:"IASA-TC 06, FADGI"},
+{n:"HDCAM / HDCAM SR",cat:"video",tp:"Digital HD (DCT/MPEG-4)",res:"1440×1080 (HDCAM) / 1920×1080 (SR)",nres:"1920×1080",cres:"1920×1080",cbd:"10-bit",cch:"YUV 4:2:2 (minimum)",codec:"FFV1 v3 (lossless)",cont:"MKV",iface:"HD-SDI → Direct capture",tbc:"No — digital HD signal.",prep:"HDCAM: non-square pixels (1440→1920). Capture the full HD-SDI at 1920×1080. HDCAM SR: 4:4:4 RGB 440 Mbit/s — high-speed capture.",player:"Sony HDW-M2000 (HDCAM), Sony SRW-5500 (SR)",audioc:"PCM 48kHz / 24-bit (4-8 AES/EBU channels)",notes:"HDCAM: HD broadcast 2000-2015. HDCAM SR: cinema quality (440 Mbit/s, 4:4:4). Equipment is increasingly scarce. High migration priority.",src:"IASA-TC 06, SMPTE, FADGI"},
+{n:"1\" Type C (Open reel)",cat:"video",tp:"Analog composite",res:"~330 lines",nres:"720×480 / 720×576",cres:"SD",cbd:"10-bit",cch:"YUV 4:2:2",codec:"FFV1 v3 or v210",cont:"MKV or MOV",iface:"Composite/Component → TBC → ADC → SDI → Capture",tbc:"Yes — mandatory. A high-quality external TBC is recommended.",prep:"Open reel. Handle carefully. Check tension. Clean guides and heads. Broadcast material from the 70s-80s. Equipment is extremely scarce.",player:"Sony BVH-2000/3000, Ampex VPR-80",audioc:"PCM 48kHz / 24-bit",notes:"Pre-Betacam broadcast format. Extremely important TV material (newscasts, live shows). Players are very rare — TOP PRIORITY.",src:"IASA-TC 06, FADGI"},
+{n:"2\" Quad (Open reel)",cat:"video",tp:"Analog (transverse)",res:"~350 lines",nres:"720×480 / 720×576",cres:"SD",cbd:"10-bit",cch:"YUV 4:2:2",codec:"FFV1 v3 or v210",cont:"MKV or MOV",iface:"Composite → TBC → ADC → SDI → Capture",tbc:"Yes — mandatory.",prep:"First videotape format (1956). Material of incalculable value. Equipment is practically extinct. Requires a specialized technician. Outsourcing is almost always necessary.",player:"Ampex VR-1000/VR-2000, RCA TR-22/TR-70 (extremely rare)",audioc:"PCM 48kHz / 24-bit",notes:"The original videotape format. Many historic TV recordings from the 50s-60s exist only on Quad. ABSOLUTE rescue priority.",src:"IASA-TC 06, SMPTE"},
+];
+
+const PF=[
+{n:"DPX (SMPTE ST 268M)",d:"Image sequence, one file per frame. Industry standard for film scanning. 10 or 16-bit. Uncompressed.",u:"Film scanning (preservation master)",l:"https://www.loc.gov/preservation/digital/formats/fdd/fdd000178.shtml"},
+{n:"FFV1 v3 / Matroska (.mkv)",d:"Lossless codec + open container. ~50-65% lossless compression. CRC32 per slice. Library of Congress Preferred Format (2023).",u:"Video and film preservation (via RAWcooked)",l:"https://www.loc.gov/preservation/digital/formats/fdd/fdd000341.shtml"},
+{n:"v210 / QuickTime (.mov)",d:"Uncompressed 10-bit YUV 4:2:2. Widely used but proprietary (Apple).",u:"Alternative for video preservation (legacy)",l:""},
+{n:"ProRes 4444 / 422 HQ",d:"Visually lossless Apple codec. ProRes 4444: 12-bit with alpha. 422 HQ: 10-bit.",u:"Mezzanine / production / high-quality access",l:""},
+{n:"RAWcooked",d:"Packs DPX/TIFF into FFV1/MKV, bit-for-bit reversible. Preserves metadata. Cuts storage by ~50%.",u:"DPX → FFV1/MKV conversion",l:"https://mediaarea.net/RAWcooked"},
+{n:"TIFF (16-bit)",d:"Lossless image format. File sequence. Compatible with every workflow.",u:"Alternative to DPX for film scanning",l:""},
+];
+
+const NS=[
+{n:"FIAF Digital Statement Part II",d:"Reference standard for film digitization.",u:"https://www.fiafnet.org/pages/E-Resources/Digital-Statement-part-II.html"},
+{n:"FADGI Film Scanning Guidelines (2016)",d:"Federal Agencies Digital Guidelines Initiative. Specifications for US agencies.",u:"https://www.digitizationguidelines.gov/guidelines/FilmScan_PWS-SOW_20160418.pdf"},
+{n:"IASA-TC 06 (2019)",d:"Guidelines for the Preservation of Video Recordings. International standard.",u:"https://www.iasa-web.org/tc06/guidelines-preservation-video-recordings"},
+{n:"IASA-TC 04",d:"Production and Preservation of Digital Audio Objects.",u:"https://www.iasa-web.org/audio-preservation-tc04"},
+{n:"Library of Congress Recommended Formats (2023)",d:"FFV1/MKV = Preferred Format for video. DPX for film.",u:"https://www.loc.gov/preservation/resources/rfs/"},
+{n:"SMPTE ST 268M",d:"Standard for DPX file format.",u:""},
+{n:"IETF RFC 9043",d:"FFV1 Video Coding Format Versions 0, 1, and 3.",u:"https://datatracker.ietf.org/doc/html/rfc9043"},
+{n:"Academy ACES",d:"Academy Color Encoding System.",u:"https://acescentral.com/"},
+{n:"ISO 18911:2010",d:"Film storage conditions.",u:""},
+{n:"MediaConch",d:"Open source validator for FFV1/MKV/FLAC.",u:"https://mediaarea.net/MediaConch"},
+];
+
+// ============================================================
+// RENDER
+// ============================================================
+let curFilter='all', curSearch='';
+
+function setFilter(f,btn){
+  curFilter=f;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  renderFormats();
+}
+function setSearch(v){curSearch=v.toLowerCase();renderFormats()}
+
+function renderFormats(){
+  const el=document.getElementById('formatList');
+  const filtered=F.filter(f=>{
+    if(curFilter==='film'&&f.cat!=='film')return false;
+    if(curFilter==='video'&&f.cat!=='video')return false;
+    if(curSearch&&!f.n.toLowerCase().includes(curSearch))return false;
+    return true;
+  });
+  const films=filtered.filter(f=>f.cat==='film');
+  const vids=filtered.filter(f=>f.cat==='video');
+  let html='';
+  if(films.length>0&&(curFilter==='all'||curFilter==='film')){
+    html+=`<h2 class="sec" style="color:var(--film)">Film formats (${films.length})</h2>`;
+    films.forEach(f=>html+=renderCard(f));
+  }
+  if(vids.length>0&&(curFilter==='all'||curFilter==='video')){
+    html+=`<h2 class="sec" style="color:var(--video)">Magnetic video formats (${vids.length})</h2>`;
+    vids.forEach(f=>html+=renderCard(f));
+  }
+  el.innerHTML=html;
+}
+
+function renderCard(f){
+  const isFilm=f.cat==='film';
+  const tagCls=isFilm?'film':'vid';
+  const tagText=isFilm?`Film · ${f.g}`:`Video · ${f.tp}`;
+  const rightText=isFilm?f.rp+' preservation':f.cres;
+  const id='fc_'+f.n.replace(/[^a-zA-Z0-9]/g,'_');
+
+  let body='';
+  if(isFilm){
+    body=`
+    <div class="grid3"><div class="ib"><div class="ib-label">Preservation resolution</div><div class="ib-val">${f.rp}</div><div class="ib-sub">${f.pp}</div></div><div class="ib"><div class="ib-label">Bit depth</div><div class="ib-val">${f.bd}</div></div><div class="ib"><div class="ib-label">Frame rate</div><div class="ib-val">${f.fps}</div></div></div>
+    <div class="grid2"><div class="ib"><div class="ib-label">Capture space (raw)</div><div class="ib-val" style="font-size:13px">${f.capCS}</div></div><div class="ib"><div class="ib-label">Working space (post/restoration)</div><div class="ib-val" style="font-size:13px">${f.workCS}</div></div></div>
+    <div class="ib acc" style="margin-bottom:16px"><div class="ib-label">Information coverage at the recommended resolution</div><div class="ib-val" style="font-size:13px">${f.cov}</div></div>
+    <div class="sec-box"><div class="stitle">Recommended scan type</div><div class="scont">${f.scan}</div><div class="ssub">${f.scanW}</div></div>
+    <div class="sec-box warn"><div class="stitle">Physical preparation before scanning</div><div class="scont">${f.prep}</div></div>
+    <div class="sec-box"><div class="stitle">Preservation format</div><div class="scont">${f.pres}</div></div>
+    <div class="sec-box"><div class="stitle">Access format</div><div class="scont">${f.acc}</div></div>
+    <div class="sec-box"><div class="stitle">Audio</div><div class="scont">${f.audio}</div></div>
+    <div class="sec-box"><div class="stitle">Optical resolution of the carrier</div><div class="scont">${f.rl}</div></div>
+    <div class="sec-box"><div class="stitle">Notes</div><div class="scont">${f.notes}</div></div>`;
+  } else {
+    body=`
+    <div class="grid3"><div class="ib"><div class="ib-label">Native resolution</div><div class="ib-val" style="font-size:14px">${f.nres}</div><div class="ib-sub">${f.res}</div></div><div class="ib acc"><div class="ib-label">Capture</div><div class="ib-val" style="font-size:14px">${f.cres}</div><div class="ib-sub">${f.cbd} ${f.cch}</div></div><div class="ib"><div class="ib-label">Preservation codec</div><div class="ib-val" style="font-size:14px">${f.codec}</div><div class="ib-sub">${f.cont}</div></div></div>
+    <div class="sec-box"><div class="stitle">Capture chain</div><div class="scont">${f.iface}</div></div>
+    <div class="sec-box ${f.tbc.startsWith('Yes')?'warn':''}"><div class="stitle">TBC (Time Base Corrector): ${f.tbc.startsWith('Yes')?'MANDATORY':'Not required'}</div><div class="scont">${f.tbc}</div></div>
+    <div class="sec-box warn"><div class="stitle">Preparation and playback</div><div class="scont">${f.prep}</div></div>
+    <div class="sec-box"><div class="stitle">Playback equipment</div><div class="scont">${f.player}</div></div>
+    <div class="sec-box"><div class="stitle">Audio capture</div><div class="scont">${f.audioc}</div></div>
+    <div class="sec-box"><div class="stitle">Notes</div><div class="scont">${f.notes}</div></div>`;
+  }
+  body+=`<div class="srcs">Sources: ${f.src}</div>`;
+
+  return `<div class="fc ${isFilm?'':'vid'}">
+    <button class="fc-btn" onclick="tglCard('${id}')">
+      <div><span class="fc-name">${f.n}</span><span class="fc-tag ${tagCls}">${tagText}</span></div>
+      <div class="fc-right">${rightText} <span id="arr_${id}">▾</span></div>
+    </button>
+    <div class="fc-body" id="${id}" style="display:none">${body}</div>
+  </div>`;
+}
+
+function tglCard(id){
+  const el=document.getElementById(id);
+  const arr=document.getElementById('arr_'+id);
+  if(el.style.display==='none'){el.style.display='block';arr.style.transform='rotate(180deg)';}
+  else{el.style.display='none';arr.style.transform='none';}
+}
+function tgl(btn){
+  const d=btn.nextElementSibling,a=btn.querySelector('span');
+  if(d.style.display==='none'){d.style.display='block';a.style.transform='rotate(180deg)';}
+  else{d.style.display='none';a.style.transform='none';}
+}
+
+document.getElementById('presFmts').innerHTML=PF.map(f=>`<div class="ref-item"><div class="rn">${f.n}${f.l?`<a href="${f.l}" target="_blank" rel="noopener">↗ reference</a>`:''}</div><div class="rd">${f.d}</div><div class="ru">Use: ${f.u}</div></div>`).join('');
+document.getElementById('normSrcs').innerHTML=NS.map(s=>`<div class="ref-item"><div class="rn" style="font-size:13px">${s.n}${s.u?`<a href="${s.u}" target="_blank" rel="noopener">↗ link</a>`:''}</div><div style="font-size:12px;color:var(--muted);margin-top:2px">${s.d}</div></div>`).join('');
+
+renderFormats();
+</script>
+</body>
+</html>
